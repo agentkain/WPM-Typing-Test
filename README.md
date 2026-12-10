@@ -15,8 +15,12 @@ Welcome to the Ultimate WPM Typing Speed Test! This advanced tool allows users t
 - Keyboard heatmap visualization
 - Custom text input option with random punctuation feature
 - Detailed progress tracking and statistics
-- Achievement system
-- Support for local data storage
+- Achievement system with 40 achievements across Speed, Accuracy, Dedication, Mastery and Secret categories
+- Post-test coach panel with personal-best alerts, comparison to your recent average, rhythm score and tips
+- Smart Practice: generates a drill from your weakest keys, most-missed words and problem patterns
+- Training Insights page with a per-key accuracy keyboard, trend, best WPM per level and practice totals
+- Daily goal and day-streak tracker
+- Support for local data storage (keeps your last 1,000 tests)
 
 ## Getting Started
 
@@ -26,7 +30,7 @@ To run the Ultimate WPM Typing Speed Test, you only need a modern web browser.
 
 ### Installation
 
-No installation is required. Simply open the `WPM speed Typing Test-V2.5.html` file in your preferred web browser.
+No installation is required. Simply open the `index.html` file in your preferred web browser.
 
 ### Running the Test
 
@@ -40,7 +44,7 @@ No installation is required. Simply open the `WPM speed Typing Test-V2.5.html` f
 
 ### Keyboard Shortcuts
 
-- **Enter**: Reset the test
+- **Enter**: Start or reset the test (also starts the next test from the results screen)
 - **ESC**: Cancel the ongoing test
 - **Ctrl/CMD + 1**: Toggle Keyboard Layout options
 - **Ctrl/CMD + 2**: Toggle Black and White Mode
@@ -59,9 +63,17 @@ No installation is required. Simply open the `WPM speed Typing Test-V2.5.html` f
 - **Black & White Mode**: Toggle a high-contrast mode for better visibility.
 - **Hide UI**: Focus solely on the typing area by hiding the user interface.
 
+### Training Tools
+
+- **Coach panel**: After each test the results screen shows how you did against your last 10 tests, your characters per minute, a rhythm (consistency) score, your day streak, tips for what to work on next, the achievements you just unlocked and the next one within reach.
+- **Smart Practice**: Click "🎯 Smart Practice" (or "Practice weak spots" on the results screen) for a custom drill built from the keys you miss most, words you've struggled with and your problematic letter patterns.
+- **Training Insights**: The third page of the progress carousel shows totals, your speed trend, best WPM per difficulty, and a keyboard colored by how accurately you hit each key.
+- **Daily goal & streak**: The strip under the title shows your day streak, today's tests against your goal (click "Goal" to switch between 1, 3, 5 or 10), your best WPM and lifetime words typed.
+- **Achievements**: Open "View Progress → Achievements" to filter by category, see progress bars, unlock dates and what's coming up next.
+
 ## Data Storage
 
-Your progress data is stored locally in your browser. Clearing your browser data or using a different device may result in loss of progress.
+Your progress data is stored locally in your browser. The app keeps your most recent 1,000 tests, plus lifetime totals and per-key accuracy, so streaks and achievements are no longer lost after 7 days. Older saved data is migrated automatically the first time you open the new version. Clearing your browser data or using a different device may result in loss of progress.
 
 ## License
 

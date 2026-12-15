@@ -5968,6 +5968,30 @@
         let currentFilteredData = []; // This will hold the currently filtered data
         let lastUsedDifficulty = 'beginner'; // Default to beginner
         let isResultModalOpen = false;
+
+        // Once a test ends, typing is ignored while the results are up and for a
+        // short grace period, so keys still being pressed when the timer runs out
+        // can't start a new test behind the results screen.
+        const POST_TEST_INPUT_LOCK_MS = 800;
+        let typingLockedUntil = 0;
+        function isTypingLocked() {
+            return isResultModalOpen || Date.now() < typingLockedUntil;
+        }
+        function lockTypingInput(ms) {
+            const field = document.getElementById('input');
+            typingLockedUntil = Math.max(typingLockedUntil, Date.now() + ms);
+            if (!field) return;
+            field.value = '';
+            field.disabled = true;
+            field.blur();
+        }
+        function unlockTypingInput(graceMs) {
+            const field = document.getElementById('input');
+            typingLockedUntil = Math.max(typingLockedUntil, Date.now() + graceMs);
+            if (!field) return;
+            field.value = '';
+            field.disabled = false;
+        }
         let isCustomTest = true;
         let isProgressModalOpen = false;
         let isCustomTextSelected = false;
@@ -9010,6 +9034,8 @@
 
             setDifficulty(lastUsedDifficulty);
 
+            // setDifficulty re-enables the input; keep it locked while results are shown
+            lockTypingInput(POST_TEST_INPUT_LOCK_MS);
         }
 
         function handleStartReset() {
@@ -10543,6 +10569,12 @@
                     modal.classList.remove('modal-open');
                     if (modalId === 'results') {
                         isResultModalOpen = false;
+                        if (!testActive) {
+                            unlockTypingInput(250);
+                            setTimeout(() => {
+                                if (!testActive && !isAnyModalOpen()) input.focus();
+                            }, 260);
+                        }
                     }
                 } else {
                     console.error(`Modal with id ${modalId} not found`);
@@ -12004,6 +12036,12 @@
             const inputField = document.getElementById('input'); // Assuming 'input' is your input field's ID
 
             inputField.addEventListener('input', function () {
+                if (testActive) return;
+                if (isTypingLocked() || isAnyModalOpen()) {
+                    // Results (or another window) are up: don't log or start anything
+                    inputField.value = '';
+                    return;
+                }
                 if (!document.body.classList.contains('test-active')) {
                     document.body.classList.add('test-active');
 
@@ -12732,6 +12770,7 @@
         // Enter on the results screen = "Try again"
         document.addEventListener('keydown', event => {
             if (event.key !== 'Enter' || event.repeat || testActive) return;
+            if (Date.now() < typingLockedUntil) return; // ignore keys typed as the test ended
             const resultsModal = document.getElementById('results');
             if (!resultsModal || resultsModal.style.display === 'none' || resultsModal.style.display === '') return;
             if (event.target && event.target.tagName === 'BUTTON') return;
